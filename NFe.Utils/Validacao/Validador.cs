@@ -168,6 +168,10 @@ namespace NFe.Utils.Validacao
                     return loteNfe ? "envEvento_v1.00.xsd" : "e112130_v1.00.xsd";
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado:
                     return loteNfe ? "envEvento_v1.00.xsd" : "e112140_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e112124_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e112160_v1.00.xsd";
                 case ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega:
                     return loteNfe ? "envEvento_v1.00.xsd" : "e112150_v1.00.xsd";
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:

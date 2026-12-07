@@ -246,6 +246,16 @@ namespace NFe.Classes.Servicos.Tipos
         ///     Serviço para permitir ao fornecedor informar que um pagamento antecipado não teve o respectivo fornecimento realizado
         /// </summary>
         RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado,
+
+        /// <summary>
+        ///     Serviço para o fornecedor declarar o tributo de bem não internalizado em área incentivada (112124, NT 2026.011).
+        /// </summary>
+        RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada,
+
+        /// <summary>
+        ///     Serviço para o emitente relacionar as notas de pagamento antecipado à nota de fornecimento (112160, NT 2026.011).
+        /// </summary>
+        RecepcaoEventoInformacaoDePagamentoAntecipado,
         
         /// <summary>
         ///     Serviço para permitir ao fornecedor atualizar a data da previsão de entrega ou disponibilização do bem ao adquirente, de forma a remover o débito do mês em que foi previsto inicialmente. 
@@ -297,7 +307,9 @@ namespace NFe.Classes.Servicos.Tipos
     ///     110751 - Cancelamento Conciliação Financeira da NF-e
     ///     112110 - Informação de efetivo pagamento integral para liberar crédito presumido do adquirente
     ///     112120 - Importação em ALC/ZFM não convertida em isenção
+    ///     112124 - Declaração de tributo de bem não internalizado em área incentivada
     ///     112140 - Fornecimento não realizado com pagamento antecipado
+    ///     112160 - Informação de Pagamento Antecipado
     ///     112150 - Atualização da Data de Previsão de Entrega
     ///     210200 – Confirmação da Operação
     ///     210210 – Ciência da Emissão
@@ -429,6 +441,20 @@ namespace NFe.Classes.Servicos.Tipos
         [Description("Fornecimento não realizado com pagamento antecipado")]
         [XmlEnum("112140")]
         TeNfeFornecimentoNaoRealizadoComPagamentoAntecipado = 112140,
+
+        /// <summary>
+        /// 112124 - Declaração de tributo de bem não internalizado em área incentivada (NT 2026.011)
+        /// </summary>
+        [Description("Declaração de tributo de bem não internalizado em área incentivada")]
+        [XmlEnum("112124")]
+        TeNfeDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada = 112124,
+
+        /// <summary>
+        /// 112160 - Informação de Pagamento Antecipado (NT 2026.011)
+        /// </summary>
+        [Description("Informação de Pagamento Antecipado")]
+        [XmlEnum("112160")]
+        TeNfeInformacaoDePagamentoAntecipado = 112160,
         
         /// <summary>
         /// 112150 - Atualização da Data de Previsão de Entrega
