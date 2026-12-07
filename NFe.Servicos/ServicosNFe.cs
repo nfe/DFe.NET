@@ -100,7 +100,7 @@ using CadConsultaCadastro2 = NFe.Wsdl.ConsultaCadastro.CE.CadConsultaCadastro2;
 
 namespace NFe.Servicos
 {
-    public sealed class ServicosNFe : IDisposable
+    public sealed partial class ServicosNFe : IDisposable
     {
         private const string DefaultHeaderUtf8 = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
         private readonly X509Certificate2 _certificado;
@@ -277,6 +277,8 @@ namespace NFe.Servicos
                 case ServicoNFe.RecepcaoEventoImportacaoEmAlcZfmNaoConvertidaEmIsencao:
                 case ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor:
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado:
+                case ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada:
+                case ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado:
                 case ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega:
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                 case ServicoNFe.RecepcaoEventoDestinacaoDeItemParaConsumoPessoal:
@@ -692,6 +694,8 @@ namespace NFe.Servicos
                 ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloAdquirente,
                 ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor,
                 ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado,
+                ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada,
+                ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado,
                 ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega,
                 ServicoNFe.RecepcaoEventoVinculacaoPagamento
             };
@@ -726,6 +730,8 @@ namespace NFe.Servicos
                 case ServicoNFe.RecepcaoEventoImportacaoEmAlcZfmNaoConvertidaEmIsencao:
                 case ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor:
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado:
+                case ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada:
+                case ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado:
                 case ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega:
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                 case ServicoNFe.RecepcaoEventoDestinacaoDeItemParaConsumoPessoal:
@@ -2154,7 +2160,8 @@ namespace NFe.Servicos
                                                                                                                           List<gPerecimento> informacoesPorItemDaNotaDeFornecimento,
                                                                                                                           Estado? ufAutor = null, 
                                                                                                                           string versaoAplicativo = null, 
-                                                                                                                          DateTimeOffset? dataHoraEvento = null)
+                                                                                                                          DateTimeOffset? dataHoraEvento = null,
+                                                                                                                          DateTime? dataPerda = null)
         {
             const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor;
             const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfePerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor;
@@ -2163,6 +2170,7 @@ namespace NFe.Servicos
 
             var detalhesEvento = ObterDetalhesEvento(versaoServicoRecepcaoString, versaoAplicativo, nfeTipoEvento, ufAutor, TipoAutor.taEmpresaEmitente);
             detalhesEvento.gPerecimento = informacoesPorItemDaNotaDeFornecimento;
+            detalhesEvento.dPerda = dataPerda; // P22a (NT 2026.011)
 
             var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.SVRS, dataHoraEvento, nfeTipoEvento, detalhesEvento);
             var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);

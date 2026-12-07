@@ -39,6 +39,7 @@ namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
     {
         private decimal _vIBS;
         private decimal _vCBS;
+        private decimal? _vIS;
         
         /// <summary>
         ///     P24 - Corresponde ao atributo “nItem” do elemento “det” do documento referenciado
@@ -64,6 +65,17 @@ namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
             set => _vCBS = value.Arredondar(2);
         }
         
+        /// <summary>
+        ///     P26a - Valor do IS correspondente à quantidade objeto do evento (opcional; evento 112130, NT 2026.011)
+        /// </summary>
+        public decimal? vIS
+        {
+            get => _vIS;
+            set => _vIS = value.Arredondar(2);
+        }
+
+        public bool ShouldSerializevIS() => vIS.HasValue;
+
         /// <summary>
         ///     P27 - Informações de quantidade de estoque influenciadas pelo evento
         /// </summary>

@@ -43,7 +43,9 @@ using NFe.Classes.Servicos.Evento.Informacoes.CreditoPresumido;
 using NFe.Classes.Servicos.Evento.Informacoes.Imobilizacao;
 using NFe.Classes.Servicos.Evento.Informacoes.ItemConsumo;
 using NFe.Classes.Servicos.Evento.Informacoes.ItemNaoFornecido;
+using NFe.Classes.Servicos.Evento.Informacoes.PagamentoAntecipado;
 using NFe.Classes.Servicos.Evento.Informacoes.Perecimento;
+using NFe.Classes.Servicos.Evento.Informacoes.TributoNaoInternalizado;
 using NFe.Classes.Servicos.Evento.Informacoes.VinculacaoPagamento;
 
 namespace NFe.Classes.Servicos.Evento
@@ -515,6 +517,23 @@ namespace NFe.Classes.Servicos.Evento
         #region Perecimento, perda, roubo ou furto durante o transporte contratado pelo adquirente
 
         /// <summary>
+        ///     P22a - Data da ocorrência do perecimento, perda, roubo ou furto (NT 2026.011). Fica entre verAplic e
+        ///     gPerecimento na sequência do XSD; nulo não é serializado.
+        /// </summary>
+        [XmlIgnore]
+        public DateTime? dPerda { get; set; }
+
+        /// <summary>
+        ///     Proxy para dPerda no formato "AAAA-MM-DD" (somente data).
+        /// </summary>
+        [XmlElement("dPerda")]
+        public string ProxydPerda
+        {
+            get => dPerda.ParaDataString();
+            set => dPerda = DateTime.Parse(value);
+        }
+
+        /// <summary>
         ///     P23 - Informações por item da Nota de Aquisição 
         ///         <para>(Evento: perecimento, perda, roubo ou furto durante o transporte contratado pelo adquirente).</para>
         ///     P23 - Informações por item da Nota de Fornecimento 
@@ -558,6 +577,37 @@ namespace NFe.Classes.Servicos.Evento
         }
 
         #endregion
+
+        #endregion
+
+        #region Declaração de tributo de bem não internalizado em área incentivada (112124 - NT 2026.011)
+
+        /// <summary>
+        ///     P23 - Indicador de internalização em área incentivada: 0 = Não internalizado
+        /// </summary>
+        public int? indInternalizacao { get; set; }
+
+        public bool ShouldSerializeindInternalizacao() => indInternalizacao.HasValue;
+
+        /// <summary>
+        ///     P24 - Tributação regular por item, só para retificar a NF-e (0 a 990)
+        /// </summary>
+        [XmlElement("gTribRegular")]
+        public List<gTribRegular> gTribRegular { get; set; }
+
+        public bool ShouldSerializegTribRegular() => gTribRegular != null;
+
+        #endregion
+
+        #region Informação de Pagamento Antecipado (112160 - NT 2026.011)
+
+        /// <summary>
+        ///     P23 - Notas de antecipação de pagamento por item da nota de fornecimento (1 a 990)
+        /// </summary>
+        [XmlElement("gPagAntecipado")]
+        public List<gPagAntecipado> gPagAntecipado { get; set; }
+
+        public bool ShouldSerializegPagAntecipado() => gPagAntecipado != null;
 
         #endregion
 

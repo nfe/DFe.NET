@@ -71,6 +71,8 @@ namespace NFe.Utils
                 || servicoNFe == ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloAdquirente
                 || servicoNFe == ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor
                 || servicoNFe == ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado
+                || servicoNFe == ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada
+                || servicoNFe == ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado
                 || servicoNFe == ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega
                 || servicoNFe == ServicoNFe.RecepcaoEventoVinculacaoPagamento)
             {

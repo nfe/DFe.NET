@@ -1696,6 +1696,8 @@ namespace NFe.Utils.Enderecos
                 ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloAdquirente,
                 ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor,
                 ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado,
+                ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada,
+                ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado,
                 ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega
             };
             
@@ -1794,6 +1796,8 @@ namespace NFe.Utils.Enderecos
                 case ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloAdquirente:
                 case ServicoNFe.RecepcaoEventoPerecimentoPerdaRouboOuFurtoDuranteOTransporteContratadoPeloFornecedor:
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado:
+                case ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada:
+                case ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado:
                 case ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega:
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                     return cfgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs;

@@ -31,6 +31,7 @@
 /* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
 /********************************************************************************/
 
+using System.Collections.Generic;
 using System.Xml.Serialization;
 
 namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
@@ -58,8 +59,8 @@ namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
         public string uPerecimento { get; set; }
         
         /// <summary>
-        ///     P31 - Valor do crédito IBS referente às aquisições a ser estornado correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
-        ///     <para>Evento: perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor</para>
+        ///     Leiaute anterior à NT 2026.011: valor do crédito IBS a estornar direto no grupo. A NT 2026.011 troca por
+        ///     <see cref="gEstornoCred" />; não informar os dois.
         /// </summary>
         [XmlElement(Order = 3)]
         public decimal? vIBS
@@ -69,8 +70,8 @@ namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
         }
         
         /// <summary>
-        ///     P32 - Valor do crédito CBS referente às aquisições a ser estornado correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
-        ///     <para>Evento: perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor</para>
+        ///     Leiaute anterior à NT 2026.011: valor do crédito CBS a estornar direto no grupo. A NT 2026.011 troca por
+        ///     <see cref="gEstornoCred" />; não informar os dois.
         /// </summary>
         [XmlElement(Order = 4)]
         public decimal? vCBS
@@ -78,6 +79,14 @@ namespace NFe.Classes.Servicos.Evento.Informacoes.Perecimento
             get => _vCBS;
             set => _vCBS = value.Arredondar(2);
         }
+
+        /// <summary>
+        ///     P30 - Créditos de IBS/CBS das aquisições a estornar para o item, 1 a 990 (evento 112130, NT 2026.011)
+        /// </summary>
+        [XmlElement("gEstornoCred", Order = 5)]
+        public List<gEstornoCred> gEstornoCred { get; set; }
+
+        public bool ShouldSerializegEstornoCred() => gEstornoCred != null;
 
         public bool ShouldSerializevIBS() => vIBS.HasValue;
         
