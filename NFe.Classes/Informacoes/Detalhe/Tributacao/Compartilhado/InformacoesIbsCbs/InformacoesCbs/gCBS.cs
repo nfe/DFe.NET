@@ -52,25 +52,34 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// <summary>
         ///     UB59 - Grupo de Informações do Diferimento
         /// </summary>
+        /// <summary>
+        ///     UB56a - Fornecimento do art. 408 da LC 214/25 (tributado pelo PIS e pela COFINS): 1
+        ///     (NT 2025.002-RTC v1.60)
+        /// </summary>
         [XmlElement(Order = 2)]
+        public int? indTransicao408 { get; set; }
+
+        public bool ShouldSerializeindTransicao408() => indTransicao408.HasValue;
+
+        [XmlElement(Order = 3)]
         public gDif gDif { get; set; }
         
         /// <summary>
         ///     UB62 - Grupo de Informações da devolução de tributos
         /// </summary>
-        [XmlElement(Order = 3)]
+        [XmlElement(Order = 4)]
         public gDevTrib gDevTrib { get; set; }
         
         /// <summary>
         ///     UB64 - Grupo de informações da redução da alíquota
         /// </summary>
-        [XmlElement(Order = 4)]
+        [XmlElement(Order = 5)]
         public gRed gRed { get; set; }
         
         /// <summary>
         ///     UB67 - Valor da CBS
         /// </summary>
-        [XmlElement(Order = 5)]
+        [XmlElement(Order = 6)]
         public decimal vCBS
         {
             get => _vCbs.Arredondar(2);

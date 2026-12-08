@@ -46,5 +46,13 @@ namespace NFe.Classes.Informacoes.Detalhe
         public int? nItem { get; set; }
         
         public bool ShouldSerializenItem() => nItem.HasValue;
+
+        /// <summary>
+        ///     VC04 - Tributo a estornar do DF-e referenciado: 1 IBS/CBS; 2 ICMS; 3 IBS/CBS e ICMS
+        ///     (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public int? indRefPerda { get; set; }
+
+        public bool ShouldSerializeindRefPerda() => indRefPerda.HasValue;
     }
 }

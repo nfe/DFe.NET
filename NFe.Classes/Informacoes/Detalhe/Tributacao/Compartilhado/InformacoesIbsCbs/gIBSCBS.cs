@@ -55,19 +55,25 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// <summary>
         ///     UB17 - Grupo de Informações do IBS para a UF
         /// </summary>
+        /// <summary>
+        ///     UB16a - Redução da base de cálculo (NT 2025.002-RTC v1.60)
+        /// </summary>
         [XmlElement(Order = 2)]
+        public gRedBC gRedBC { get; set; }
+
+        [XmlElement(Order = 3)]
         public gIBSUF gIBSUF { get; set; }
         
         /// <summary>
         ///     UB36 - Grupo de Informações do IBS para o município
         /// </summary>
-        [XmlElement(Order = 3)]
+        [XmlElement(Order = 4)]
         public gIBSMun gIBSMun { get; set; }
         
         /// <summary>
         ///     UB54a - Valor do IBS
         /// </summary>
-        [XmlElement(Order = 4)]
+        [XmlElement(Order = 5)]
         public decimal vIBS
         {
             get => _vIbs.Arredondar(2);
@@ -77,19 +83,19 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// <summary>
         ///     UB55 - Grupo de Informações da CBS
         /// </summary>
-        [XmlElement(Order = 5)]
+        [XmlElement(Order = 6)]
         public gCBS gCBS { get; set; }
         
         /// <summary>
         ///     UB68 - Grupo de informações da Tributação Regular
         /// </summary>
-        [XmlElement(Order = 6)]
+        [XmlElement(Order = 7)]
         public gTribRegular gTribRegular { get; set; }
         
         /// <summary>
         ///     UB82a - Grupo de informações da composição do valor do IBS e da CBS em compras governamentais
         /// </summary>
-        [XmlElement(Order = 7)]
+        [XmlElement(Order = 8)]
         public gTribCompraGov gTribCompraGov { get; set; }
     }
 }

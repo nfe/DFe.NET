@@ -380,12 +380,22 @@ namespace NFe.Classes.Informacoes.Detalhe
     /// <summary>
     ///     Indicador de fornecimento de bem móvel usado
     ///     <para>1 - Bem Móvel Usado</para>
+    ///     <para>2 - Venda de Bens de Capital Usados (NT 2025.002-RTC v1.60)</para>
+    ///     <para>3 - Revenda de Bens de Capital (NT 2025.002-RTC v1.60)</para>
     /// </summary>
     public enum IndBemMovelUsado
     {
         [Description("Bem Móvel Usado")]
         [XmlEnum("1")]
-        BemMovelUsado
+        BemMovelUsado,
+
+        [Description("Venda de Bens de Capital Usados")]
+        [XmlEnum("2")]
+        VendaBensCapitalUsados,
+
+        [Description("Revenda de Bens de Capital")]
+        [XmlEnum("3")]
+        RevendaBensCapital
     }
 
     /// <summary>

@@ -30,6 +30,7 @@
 /* http://www.zeusautomacao.com.br/                                             */
 /* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
 /********************************************************************************/
+using System.Collections.Generic;
 using System.Xml.Serialization;
 using NFe.Classes.Informacoes.Detalhe.Observacao;
 using NFe.Classes.Informacoes.Detalhe.Tributacao;
@@ -82,9 +83,15 @@ namespace NFe.Classes.Informacoes.Detalhe
         }
         
         /// <summary>
-        ///     VC01 - Documento Fiscal Eletrônico Referenciado
+        ///     VC01 - Documento Fiscal Eletrônico Referenciado (0-99 a partir da NT 2025.002-RTC v1.60)
         /// </summary>
-        public DFeReferenciado DFeReferenciado { get; set; }
+        [XmlElement("DFeReferenciado")]
+        public List<DFeReferenciado> DFeReferenciado { get; set; }
+
+        /// <summary>
+        ///     VD01 - Notas de antecipação de pagamento do item (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public gPagAntecipado gPagAntecipado { get; set; }
 
         public bool ShouldSerializevItem() => vItem.HasValue;
     }
