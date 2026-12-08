@@ -141,6 +141,16 @@ namespace NFe.Classes.Informacoes.Emitente
         /// </summary>
         public TipoRegimeIbsCbs? tpRegimeIBSCBS { get; set; }
 
+        /// <summary>
+        ///     C23 - Identificação adicional do emitente (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public gIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
+
+        /// <summary>
+        ///     C26 - Contranota de produtor rural (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public gContranotaPR gContranotaPR { get; set; }
+
         public bool ShouldSerializetpRegimeIBSCBS() => tpRegimeIBSCBS.HasValue;
     }
 }

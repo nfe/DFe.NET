@@ -148,6 +148,11 @@ namespace NFe.Classes.Informacoes.Detalhe
         public string EXTIPI { get; set; }
 
         /// <summary>
+        ///     I07 - Número do DPI - Demonstrativo de Produto Internado (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public string nDPI { get; set; }
+
+        /// <summary>
         ///     I08 - Código Fiscal de Operações e Prestações
         /// </summary>
         public int CFOP { get; set; }
@@ -336,6 +341,7 @@ namespace NFe.Classes.Informacoes.Detalhe
         [XmlElement("med", typeof(med))]
         [XmlElement("arma", typeof(arma))]
         [XmlElement("comb", typeof(comb))]
+        [XmlElement("identProd", typeof(identProd))]
         public List<ProdutoEspecifico> ProdutoEspecifico
         {
             get { return _produtoEspecifico; }
@@ -397,6 +403,8 @@ namespace NFe.Classes.Informacoes.Detalhe
         }
         
         public bool ShouldSerializeindBemMovelUsado() => indBemMovelUsado.HasValue;
+
+        public bool ShouldSerializenDPI() => !string.IsNullOrEmpty(nDPI);
 
         public bool ShouldSerializecAtivSN() => cAtivSN.HasValue;
         

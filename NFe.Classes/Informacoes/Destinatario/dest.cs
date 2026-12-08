@@ -150,6 +150,18 @@ namespace NFe.Classes.Informacoes.Destinatario
         /// </summary>
         public string email { get; set; }
 
+        /// <summary>
+        ///     E20 - Código do CIB-Obras (Sinter) ou número do CNO (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public string cCIBObra { get; set; }
+
+        /// <summary>
+        ///     E21 - Identificação adicional do destinatário (NT 2025.002-RTC v1.60)
+        /// </summary>
+        public gIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
+
+        public bool ShouldSerializecCIBObra() => !string.IsNullOrEmpty(cCIBObra);
+
         public bool ShouldSerializeindIEDest()
         {
             return indIEDest.HasValue;

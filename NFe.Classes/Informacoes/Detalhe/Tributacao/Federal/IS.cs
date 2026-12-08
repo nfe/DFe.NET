@@ -40,7 +40,7 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Federal
     {
         private decimal _vBcIs;
         private decimal _pIs;
-        private decimal? _pIsEspec;
+        private decimal? _adRemIs;
         private decimal _qTrib;
         private decimal _vIs;
         
@@ -79,11 +79,14 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Federal
         /// <summary>
         ///     UB07 - Alíquota específica por unidade de medida apropriada (em percentual)
         /// </summary>
+        /// <summary>
+        ///     Alíquota ad rem do IS (adRemIS no XSD oficial; antes serializava como pISEspec)
+        /// </summary>
         [XmlElement(Order = 5)]
-        public decimal? pISEspec
+        public decimal? adRemIS
         {
-            get => _pIsEspec.Arredondar(4);
-            set => _pIsEspec = value.Arredondar(4);
+            get => _adRemIs.Arredondar(4);
+            set => _adRemIs = value.Arredondar(4);
         }
 
         /// <summary>
@@ -112,6 +115,11 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Federal
             set => _vIs = value.Arredondar(2);
         }
         
-        public bool ShouldSerializepISEspec() => pISEspec.HasValue;
+        public bool ShouldSerializeadRemIS() => adRemIS.HasValue;
+
+        // uTrib e qTrib são uma sequência opcional (0-1) no TIS: saem juntos, só com a unidade informada.
+        public bool ShouldSerializeuTrib() => !string.IsNullOrEmpty(uTrib);
+
+        public bool ShouldSerializeqTrib() => !string.IsNullOrEmpty(uTrib);
     }
 }

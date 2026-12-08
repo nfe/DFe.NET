@@ -53,6 +53,13 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// UB122 - Código de Classificação do Crédito Presumido
         /// </summary>
         public string cCredPres { get; set; }
+
+        /// <summary>
+        ///     UB122a - Declaração de pagamento ao fornecedor (literal fixo do schema, NT 2025.002-RTC v1.60)
+        /// </summary>
+        public string xDecPag { get; set; }
+
+        public bool ShouldSerializexDecPag() => !string.IsNullOrEmpty(xDecPag);
         
         /// <summary>
         /// UB123 - Grupo de Informações do Crédito Presumido referente ao IBS

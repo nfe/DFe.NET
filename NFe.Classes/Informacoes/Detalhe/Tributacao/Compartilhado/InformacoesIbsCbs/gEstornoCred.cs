@@ -31,6 +31,11 @@
 /* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
 /********************************************************************************/
 
+using System;
+using System.Globalization;
+using System.Xml.Serialization;
+using DFe.Utils;
+
 namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIbsCbs
 {
     public class gEstornoCred
@@ -54,6 +59,19 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         {
             get => _vCBSEstCred.Arredondar(2);
             set => _vCBSEstCred = value;
+        }
+
+        /// <summary>
+        ///     UB118a - Data do perecimento, perda, roubo ou furto, AAAA-MM-DD (TEstornoCred_NFe, NT 2025.002-RTC v1.60)
+        /// </summary>
+        [XmlIgnore]
+        public DateTime? dPerda { get; set; }
+
+        [XmlElement(ElementName = "dPerda")]
+        public string ProxydPerda
+        {
+            get => dPerda.ParaDataString();
+            set => dPerda = DateTime.ParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
     }
 }

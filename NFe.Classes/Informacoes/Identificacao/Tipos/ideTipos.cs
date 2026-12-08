@@ -590,7 +590,14 @@ namespace NFe.Classes.Informacoes.Identificacao.Tipos
         /// </summary>
         [Description("Desenquadramento do SN")]
         [XmlEnum("08")]
-        DesenquadramentoSn
+        DesenquadramentoSn,
+
+        /// <summary>
+        /// 09 - Retorno por recusa parcial na entrega (emitida pelo destinatário, NT 2025.002-RTC v1.60)
+        /// </summary>
+        [Description("Retorno por recusa parcial na entrega")]
+        [XmlEnum("09")]
+        RetornoRecusaParcialEntrega
     }
 
     /// <summary>
