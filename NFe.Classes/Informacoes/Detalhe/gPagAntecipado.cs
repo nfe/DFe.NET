@@ -6,6 +6,8 @@ namespace NFe.Classes.Informacoes.Detalhe
     /// <summary>
     ///     VD01 - Grupo de notas de antecipação de pagamento do item (NT 2025.002-RTC v1.60)
     /// </summary>
+    // Nome de tipo próprio: o ide/gPagAntecipado (BC01) usa o mesmo nome de elemento.
+    [XmlType("gPagAntecipadoDet")]
     public class gPagAntecipado
     {
         /// <summary>
