@@ -38,6 +38,7 @@ using DFe.Utils;
 using NFe.Classes.Informacoes;
 using NFe.Classes.Informacoes.Identificacao.Tipos;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoBensServicos;
+using NFe.Classes.Servicos.Evento.Informacoes.CreditoCbsDevolucao;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoCombustivel;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoPresumido;
 using NFe.Classes.Servicos.Evento.Informacoes.Imobilizacao;
@@ -621,6 +622,35 @@ namespace NFe.Classes.Servicos.Evento
         public gPgtoEvento gPgto { get; set; }
 
         public bool ShouldSerializegPgto() => gPgto != null;
+
+        #endregion
+
+        #region Crédito presumido e crédito de CBS do emitente na entrada (211110, 211114, 211118 e 211122 - NT 2026.011)
+
+        /// <summary>
+        ///     211118 - Identificador do evento 211110 a ser estornado: "ID" + tpEvento + chave da NF-e + nSeqEvento
+        ///     (54 caracteres). Fica antes de gCredPresOper na sequência do XSD.
+        /// </summary>
+        [XmlElement("idEvento")]
+        public string idEvento { get; set; }
+
+        public bool ShouldSerializeidEvento() => !string.IsNullOrEmpty(idEvento);
+
+        /// <summary>
+        ///     211110, 211114 e 211118 - Crédito presumido por item (1 a 990)
+        /// </summary>
+        [XmlElement("gCredPresOper")]
+        public List<gCredPresOper> gCredPresOper { get; set; }
+
+        public bool ShouldSerializegCredPresOper() => gCredPresOper != null;
+
+        /// <summary>
+        ///     211122 - Crédito de CBS por item de bem recebido em devolução (1 a 990)
+        /// </summary>
+        [XmlElement("gCreditoCBS")]
+        public List<gCreditoCBS> gCreditoCBS { get; set; }
+
+        public bool ShouldSerializegCreditoCBS() => gCreditoCBS != null;
 
         #endregion
     }

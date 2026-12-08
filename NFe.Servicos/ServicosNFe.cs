@@ -55,6 +55,7 @@ using NFe.Classes.Servicos.DistribuicaoDFe;
 using NFe.Classes.Servicos.Download;
 using NFe.Classes.Servicos.Evento;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoBensServicos;
+using NFe.Classes.Servicos.Evento.Informacoes.CreditoCbsDevolucao;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoCombustivel;
 using NFe.Classes.Servicos.Evento.Informacoes.CreditoPresumido;
 using NFe.Classes.Servicos.Evento.Informacoes.Imobilizacao;
@@ -285,6 +286,12 @@ namespace NFe.Servicos
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                 case ServicoNFe.RecepcaoEventoDestinacaoDeItemParaConsumoPessoal:
                 case ServicoNFe.RecepcaoEventoInformacaoDeEfetivoPagamentoIntegralParaLiberarCreditoPresumidoDoAdquirente:
+                // NT 2026.011 — eventos do emitente na entrada (tpNF=0). O 211122 e o cancelamento dele vão ao Ambiente Nacional.
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoPresumido:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao:
+                case ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional:
                     return new RecepcaoEvento4(url, _certificado, _cFgServico.TimeOut);
 
                 case ServicoNFe.NfeConsultaCadastro:
@@ -699,7 +706,11 @@ namespace NFe.Servicos
                 ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada,
                 ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado,
                 ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega,
-                ServicoNFe.RecepcaoEventoVinculacaoPagamento
+                ServicoNFe.RecepcaoEventoVinculacaoPagamento,
+                ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota,
+                ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento,
+                ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao,
+                ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional
             };
 
             if (!listaEventos.Contains(servicoEvento))
@@ -738,6 +749,11 @@ namespace NFe.Servicos
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                 case ServicoNFe.RecepcaoEventoDestinacaoDeItemParaConsumoPessoal:
                 case ServicoNFe.RecepcaoEventoInformacaoDeEfetivoPagamentoIntegralParaLiberarCreditoPresumidoDoAdquirente:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoPresumido:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao:
+                case ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional:
                     versaoEvento = _cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs;
                     break;
                 default:
@@ -1596,6 +1612,151 @@ namespace NFe.Servicos
         }
 
         /// <summary>
+        ///     Evento 211110 - Solicitação de Apropriação de crédito presumido, no leiaute do e211110_v1.00 (gCredPresOper).
+        ///     Autor: emitente (tpNF=0, entrada) ou destinatário (tpNF=1, saída). SVRS.
+        /// </summary>
+        /// <param name="idLote">Nº do lote</param>
+        /// <param name="sequenciaEvento">Sequência do evento</param>
+        /// <param name="cpfCnpj">CPF ou CNPJ do autor</param>
+        /// <param name="tipoAutor">1=Empresa emitente ou 2=Empresa destinatária</param>
+        /// <param name="chaveNFe">Chave de acesso da NF-e</param>
+        /// <param name="creditoPresumidoPorItem">gCredPresOper por item (1 a 990)</param>
+        /// <param name="ufAutor">UF do autor</param>
+        /// <param name="versaoAplicativo">Versão do aplicativo</param>
+        /// <param name="dataHoraEvento">Data e hora do evento</param>
+        public async Task<RetornoRecepcaoEvento> RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoPresumido(int idLote,
+            int sequenciaEvento,
+            string cpfCnpj,
+            TipoAutor tipoAutor,
+            string chaveNFe,
+            List<gCredPresOper> creditoPresumidoPorItem,
+            Estado? ufAutor = null,
+            string versaoAplicativo = null,
+            DateTimeOffset? dataHoraEvento = null)
+        {
+            const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoPresumido;
+            const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfeSolicitacaoDeApropriacaoDeCreditoPresumido;
+            var versaoServicoRecepcaoString = servicoNfe.VersaoServicoParaString(_cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs);
+
+            var detalhesEvento = ObterDetalhesEvento(versaoServicoRecepcaoString, versaoAplicativo, nfeTipoEvento, ufAutor, tipoAutor);
+            detalhesEvento.gCredPresOper = creditoPresumidoPorItem;
+
+            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.SVRS, dataHoraEvento, nfeTipoEvento, detalhesEvento);
+            var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);
+
+            return await EnviarEObterRetornoRecepcaoEvento(idLote, servicoNfe, deveAssinar: true, evento);
+        }
+
+        /// <summary>
+        ///     Evento 211114 - Solicitação de Estorno de Crédito presumido apropriado via nota (NT 2026.011). SVRS.
+        /// </summary>
+        /// <param name="idLote">Nº do lote</param>
+        /// <param name="sequenciaEvento">Sequência do evento</param>
+        /// <param name="cpfCnpj">CPF ou CNPJ do autor</param>
+        /// <param name="tipoAutor">1=Empresa emitente ou 2=Empresa destinatária</param>
+        /// <param name="chaveNFe">Chave de acesso da NF-e</param>
+        /// <param name="estornoPorItem">gCredPresOper com vCredPresIBS e vCredPresCBS por item (1 a 990)</param>
+        /// <param name="ufAutor">UF do autor</param>
+        /// <param name="versaoAplicativo">Versão do aplicativo</param>
+        /// <param name="dataHoraEvento">Data e hora do evento</param>
+        public async Task<RetornoRecepcaoEvento> RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota(int idLote,
+            int sequenciaEvento,
+            string cpfCnpj,
+            TipoAutor tipoAutor,
+            string chaveNFe,
+            List<gCredPresOper> estornoPorItem,
+            Estado? ufAutor = null,
+            string versaoAplicativo = null,
+            DateTimeOffset? dataHoraEvento = null)
+        {
+            const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota;
+            const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfeSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota;
+            var versaoServicoRecepcaoString = servicoNfe.VersaoServicoParaString(_cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs);
+
+            var detalhesEvento = ObterDetalhesEvento(versaoServicoRecepcaoString, versaoAplicativo, nfeTipoEvento, ufAutor, tipoAutor);
+            detalhesEvento.gCredPresOper = estornoPorItem;
+
+            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.SVRS, dataHoraEvento, nfeTipoEvento, detalhesEvento);
+            var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);
+
+            return await EnviarEObterRetornoRecepcaoEvento(idLote, servicoNfe, deveAssinar: true, evento);
+        }
+
+        /// <summary>
+        ///     Evento 211118 - Solicitação de Estorno de Crédito presumido apropriado via evento (NT 2026.011). SVRS.
+        /// </summary>
+        /// <param name="idLote">Nº do lote</param>
+        /// <param name="sequenciaEvento">Sequência do evento</param>
+        /// <param name="cpfCnpj">CPF ou CNPJ do autor</param>
+        /// <param name="tipoAutor">1=Empresa emitente ou 2=Empresa destinatária</param>
+        /// <param name="chaveNFe">Chave de acesso da NF-e</param>
+        /// <param name="idEventoEstornado">"ID" + 211110 + chave da NF-e + nSeqEvento (2 dígitos) do evento a estornar</param>
+        /// <param name="estornoPorItem">gCredPresOper com vCredPresIBS e vCredPresCBS por item (1 a 990)</param>
+        /// <param name="ufAutor">UF do autor</param>
+        /// <param name="versaoAplicativo">Versão do aplicativo</param>
+        /// <param name="dataHoraEvento">Data e hora do evento</param>
+        public async Task<RetornoRecepcaoEvento> RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento(int idLote,
+            int sequenciaEvento,
+            string cpfCnpj,
+            TipoAutor tipoAutor,
+            string chaveNFe,
+            string idEventoEstornado,
+            List<gCredPresOper> estornoPorItem,
+            Estado? ufAutor = null,
+            string versaoAplicativo = null,
+            DateTimeOffset? dataHoraEvento = null)
+        {
+            const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento;
+            const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfeSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento;
+            var versaoServicoRecepcaoString = servicoNfe.VersaoServicoParaString(_cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs);
+
+            var detalhesEvento = ObterDetalhesEvento(versaoServicoRecepcaoString, versaoAplicativo, nfeTipoEvento, ufAutor, tipoAutor);
+            detalhesEvento.idEvento = idEventoEstornado;
+            detalhesEvento.gCredPresOper = estornoPorItem;
+
+            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.SVRS, dataHoraEvento, nfeTipoEvento, detalhesEvento);
+            var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);
+
+            return await EnviarEObterRetornoRecepcaoEvento(idLote, servicoNfe, deveAssinar: true, evento);
+        }
+
+        /// <summary>
+        ///     Evento 211122 - Solicitação de Apropriação de Crédito de CBS relativo a bens recebidos em devolução de vendas
+        ///     anteriores a janeiro/2027 (NT 2026.011). Autorizado pelo Ambiente Nacional: cOrgao 91 e URL do AN.
+        /// </summary>
+        /// <param name="idLote">Nº do lote</param>
+        /// <param name="sequenciaEvento">Sequência do evento</param>
+        /// <param name="cpfCnpj">CPF ou CNPJ do autor</param>
+        /// <param name="tipoAutor">1=Empresa emitente ou 2=Empresa destinatária</param>
+        /// <param name="chaveNFe">Chave de acesso da NF-e</param>
+        /// <param name="creditoCbsPorItem">gCreditoCBS por item (1 a 990)</param>
+        /// <param name="ufAutor">UF do autor</param>
+        /// <param name="versaoAplicativo">Versão do aplicativo</param>
+        /// <param name="dataHoraEvento">Data e hora do evento</param>
+        public async Task<RetornoRecepcaoEvento> RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao(int idLote,
+            int sequenciaEvento,
+            string cpfCnpj,
+            TipoAutor tipoAutor,
+            string chaveNFe,
+            List<gCreditoCBS> creditoCbsPorItem,
+            Estado? ufAutor = null,
+            string versaoAplicativo = null,
+            DateTimeOffset? dataHoraEvento = null)
+        {
+            const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao;
+            const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfeSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao;
+            var versaoServicoRecepcaoString = servicoNfe.VersaoServicoParaString(_cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs);
+
+            var detalhesEvento = ObterDetalhesEvento(versaoServicoRecepcaoString, versaoAplicativo, nfeTipoEvento, ufAutor, tipoAutor);
+            detalhesEvento.gCreditoCBS = creditoCbsPorItem;
+
+            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.AN, dataHoraEvento, nfeTipoEvento, detalhesEvento);
+            var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);
+
+            return await EnviarEObterRetornoRecepcaoEvento(idLote, servicoNfe, deveAssinar: true, evento);
+        }
+
+        /// <summary>
         ///     Serviço para evento destinação de item para consumo pessoal
         /// </summary>
         /// <param name="idLote">Nº do lote</param>
@@ -1980,6 +2141,10 @@ namespace NFe.Servicos
         /// <param name="ufAutor"></param>
         /// <param name="versaoAplicativo"></param>
         /// <param name="dataHoraEvento"></param>
+        /// <param name="ambienteNacional">
+        ///     true quando o evento a cancelar foi autorizado pelo Ambiente Nacional (hoje, o 211122): o 110001 vai à URL do AN
+        ///     com cOrgao 91. false (padrão) mantém a SVRS.
+        /// </param>
         /// <returns></returns>
         public async Task<RetornoRecepcaoEvento> RecepcaoEventoCancelamentoDeEvento(int idLote,
                                                                         int sequenciaEvento,
@@ -1990,9 +2155,13 @@ namespace NFe.Servicos
                                                                         TipoAutor tipoAutor,
                                                                         Estado? ufAutor = null,
                                                                         string versaoAplicativo = null,
-                                                                        DateTimeOffset? dataHoraEvento = null)
+                                                                        DateTimeOffset? dataHoraEvento = null,
+                                                                        bool ambienteNacional = false)
         {
-            const ServicoNFe servicoNfe = ServicoNFe.RecepcaoEventoCancelamentoDeEvento;
+            var servicoNfe = ambienteNacional
+                ? ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional
+                : ServicoNFe.RecepcaoEventoCancelamentoDeEvento;
+            var cOrgao = ambienteNacional ? Estado.AN : Estado.SVRS;
             const NFeTipoEvento nfeTipoEvento = NFeTipoEvento.TeNfeCancelamentoDeEvento;
             var versaoServicoRecepcao = _cFgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs;
             var versaoServicoRecepcaoString = servicoNfe.VersaoServicoParaString(versaoServicoRecepcao);
@@ -2010,7 +2179,7 @@ namespace NFe.Servicos
                 nProtEvento = nProtEvento
             };
 
-            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao: Estado.SVRS, dataHoraEvento, nfeTipoEvento, detalheEvento);
+            var informacoesEventoEnv = ObterInformacoesEventoEnv(sequenciaEvento, chaveNFe, cpfCnpj, versaoServicoRecepcaoString, cOrgao, dataHoraEvento, nfeTipoEvento, detalheEvento);
             var evento = ObterEvento(versaoServicoRecepcaoString, informacoesEventoEnv);
 
             var retornoRecepcaoEvento = await EnviarEObterRetornoRecepcaoEvento(idLote,
