@@ -32,6 +32,7 @@
 /********************************************************************************/
 
 using System;
+using System.Globalization;
 using System.Xml.Serialization;
 using DFe.Utils;
 using NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.Tipos;
@@ -55,7 +56,7 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         public string ProxyCompetApur
         {
             get => competApur.ParaDataAnoEMesString();
-            set => competApur = DateTime.Parse(value);
+            set => competApur = DateTime.ParseExact(value, "yyyy-MM", CultureInfo.InvariantCulture);
         }
         
         /// <summary>
