@@ -74,7 +74,11 @@ namespace NFe.Utils
                 || servicoNFe == ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada
                 || servicoNFe == ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado
                 || servicoNFe == ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega
-                || servicoNFe == ServicoNFe.RecepcaoEventoVinculacaoPagamento)
+                || servicoNFe == ServicoNFe.RecepcaoEventoVinculacaoPagamento
+                || servicoNFe == ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota
+                || servicoNFe == ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento
+                || servicoNFe == ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao
+                || servicoNFe == ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional)
             {
                 return "1.00";
             }

@@ -265,7 +265,29 @@ namespace NFe.Classes.Servicos.Tipos
         /// <summary>
         ///     Serviço para permitir ao emitente vincular à NF-e/NFC-e a transação de pagamento (NT 2026.006 - split payment), evento 110300.
         /// </summary>
-        RecepcaoEventoVinculacaoPagamento
+        RecepcaoEventoVinculacaoPagamento,
+
+        /// <summary>
+        ///     Evento 211114 - Solicitação de Estorno de Crédito presumido apropriado via nota (NT 2026.011). SVRS.
+        /// </summary>
+        RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota,
+
+        /// <summary>
+        ///     Evento 211118 - Solicitação de Estorno de Crédito presumido apropriado via evento (NT 2026.011). SVRS.
+        /// </summary>
+        RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento,
+
+        /// <summary>
+        ///     Evento 211122 - Solicitação de Apropriação de Crédito de CBS relativo a bens recebidos em devolução de vendas
+        ///     anteriores a janeiro/2027 (NT 2026.011). Autorizado pelo Ambiente Nacional (cOrgao 91), não pela SVRS.
+        /// </summary>
+        RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao,
+
+        /// <summary>
+        ///     Evento 110001 - Cancelamento de Evento enviado ao Ambiente Nacional (cOrgao 91), para cancelar um evento que o
+        ///     Ambiente Nacional autorizou (hoje, o 211122).
+        /// </summary>
+        RecepcaoEventoCancelamentoDeEventoAmbienteNacional
     }
 
     /// <summary>
@@ -469,6 +491,27 @@ namespace NFe.Classes.Servicos.Tipos
         [Description("Solicitação de Apropriação de crédito presumido")]
         [XmlEnum("211110")]
         TeNfeSolicitacaoDeApropriacaoDeCreditoPresumido = 211110,
+
+        /// <summary>
+        /// 211114 - Solicitação de Estorno de Crédito presumido apropriado via nota
+        /// </summary>
+        [Description("Solicitação de Estorno de Crédito presumido apropriado via nota")]
+        [XmlEnum("211114")]
+        TeNfeSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota = 211114,
+
+        /// <summary>
+        /// 211118 - Solicitação de Estorno de Crédito presumido apropriado via evento
+        /// </summary>
+        [Description("Solicitação de Estorno de Crédito presumido apropriado via evento")]
+        [XmlEnum("211118")]
+        TeNfeSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento = 211118,
+
+        /// <summary>
+        /// 211122 - Solicitação de Apropriação de Crédito de CBS relativo a bens recebidos em devolução de vendas anteriores a janeiro/2027
+        /// </summary>
+        [Description("Solicitação de Apropriação de Crédito de CBS relativo a bens recebidos em devolução de vendas anteriores a janeiro/2027")]
+        [XmlEnum("211122")]
+        TeNfeSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao = 211122,
         
         /// <summary>
         /// 211120 - Destinação de item para consumo pessoal

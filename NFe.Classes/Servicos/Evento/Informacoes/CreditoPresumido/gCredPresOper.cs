@@ -1,0 +1,110 @@
+﻿/********************************************************************************/
+/* Projeto: Biblioteca ZeusNFe                                                  */
+/* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
+/* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
+/*                                                                              */
+/* Direitos Autorais Reservados (c) 2014 Adenilton Batista da Silva             */
+/*                                       Zeusdev Tecnologia LTDA ME             */
+/*                                                                              */
+/*  Você pode obter a última versão desse arquivo no GitHub                     */
+/* localizado em https://github.com/adeniltonbs/Zeus.Net.NFe.NFCe               */
+/*                                                                              */
+/*                                                                              */
+/*  Esta biblioteca é software livre; você pode redistribuí-la e/ou modificá-la */
+/* sob os termos da Licença Pública Geral Menor do GNU conforme publicada pela  */
+/* Free Software Foundation; tanto a versão 2.1 da Licença, ou (a seu critério) */
+/* qualquer versão posterior.                                                   */
+/*                                                                              */
+/*  Esta biblioteca é distribuída na expectativa de que seja útil, porém, SEM   */
+/* NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIABILIDADE OU      */
+/* ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. Consulte a Licença Pública Geral Menor*/
+/* do GNU para mais detalhes. (Arquivo LICENÇA.TXT ou LICENSE.TXT)              */
+/*                                                                              */
+/*  Você deve ter recebido uma cópia da Licença Pública Geral Menor do GNU junto*/
+/* com esta biblioteca; se não, escreva para a Free Software Foundation, Inc.,  */
+/* no endereço 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          */
+/* Você também pode obter uma copia da licença em:                              */
+/* http://www.opensource.org/licenses/lgpl-license.php                          */
+/*                                                                              */
+/* Zeusdev Tecnologia LTDA ME - adenilton@zeusautomacao.com.br                  */
+/* http://www.zeusautomacao.com.br/                                             */
+/* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
+/********************************************************************************/
+
+using System.Xml.Serialization;
+
+namespace NFe.Classes.Servicos.Evento.Informacoes.CreditoPresumido
+{
+    /// <summary>
+    ///     Crédito presumido por item, nos eventos da NT 2026.011:
+    ///     <para>211110 (apropriação, e211110_v1.00): vBCCredPres, cCredPres, gIBSCredPres e gCBSCredPres;</para>
+    ///     <para>211114 e 211118 (estorno, e211114/e211118_v1.00): vCredPresIBS e vCredPresCBS.</para>
+    ///     Os dois leiautes usam a mesma tag, por isso ficam na mesma classe; campo nulo não é serializado.
+    /// </summary>
+    public class gCredPresOper
+    {
+        private decimal? _vBCCredPres;
+        private decimal? _vCredPresIBS;
+        private decimal? _vCredPresCBS;
+
+        /// <summary>
+        ///     Atributo "nItem" do elemento "det" do documento referenciado
+        /// </summary>
+        [XmlAttribute]
+        public int nItem { get; set; }
+
+        /// <summary>
+        ///     211110 - Valor da base de cálculo do crédito presumido do item
+        /// </summary>
+        [XmlElement(Order = 1)]
+        public decimal? vBCCredPres
+        {
+            get => _vBCCredPres;
+            set => _vBCCredPres = value?.Arredondar(2);
+        }
+
+        public bool ShouldSerializevBCCredPres() => vBCCredPres.HasValue;
+
+        /// <summary>
+        ///     211110 - Código de classificação do crédito presumido (tabela cCredPres, 2 dígitos)
+        /// </summary>
+        [XmlElement(Order = 2)]
+        public string cCredPres { get; set; }
+
+        /// <summary>
+        ///     211110 - Crédito presumido do IBS
+        /// </summary>
+        [XmlElement(Order = 3)]
+        public gCredPresTributo gIBSCredPres { get; set; }
+
+        /// <summary>
+        ///     211110 - Crédito presumido da CBS
+        /// </summary>
+        [XmlElement(Order = 4)]
+        public gCredPresTributo gCBSCredPres { get; set; }
+
+        /// <summary>
+        ///     211114 e 211118 - Valor do crédito presumido de IBS a ser estornado
+        /// </summary>
+        [XmlElement(Order = 5)]
+        public decimal? vCredPresIBS
+        {
+            get => _vCredPresIBS;
+            set => _vCredPresIBS = value?.Arredondar(2);
+        }
+
+        public bool ShouldSerializevCredPresIBS() => vCredPresIBS.HasValue;
+
+        /// <summary>
+        ///     211114 e 211118 - Valor do crédito presumido de CBS a ser estornado
+        /// </summary>
+        [XmlElement(Order = 6)]
+        public decimal? vCredPresCBS
+        {
+            get => _vCredPresCBS;
+            set => _vCredPresCBS = value?.Arredondar(2);
+        }
+
+        public bool ShouldSerializevCredPresCBS() => vCredPresCBS.HasValue;
+    }
+}

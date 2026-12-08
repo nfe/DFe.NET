@@ -1698,7 +1698,9 @@ namespace NFe.Utils.Enderecos
                 ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoComPagamentoAntecipado,
                 ServicoNFe.RecepcaoEventoDeclaracaoDeTributoDeBemNaoInternalizadoEmAreaIncentivada,
                 ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado,
-                ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega
+                ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega,
+                ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota,
+                ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento
             };
             
             var urlsParaOsServicosDosEventosDeApuracaoDoIbsECbs = new Dictionary<TipoAmbiente, string>
@@ -1712,6 +1714,27 @@ namespace NFe.Utils.Enderecos
                 foreach (var ambiente in urlsParaOsServicosDosEventosDeApuracaoDoIbsECbs.Keys)
                 {
                     adicionarServico(new[] { evento }, versaoServico, ambiente, tipoEmissao, estado, modeloDocumento, urlsParaOsServicosDosEventosDeApuracaoDoIbsECbs[ambiente]);
+                }
+            }
+
+            // NT 2026.011: o 211122 (e o cancelamento dele, 110001) é autorizado pelo Ambiente Nacional, não pela SVRS.
+            var servicosRecepcaoEventoAmbienteNacional = new[]
+            {
+                ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao,
+                ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional
+            };
+
+            var urlsAmbienteNacional = new Dictionary<TipoAmbiente, string>
+            {
+                { TipoAmbiente.Producao, "https://www.nfe.fazenda.gov.br/NFeRecepcaoEvento4/NFeRecepcaoEvento4.asmx" },
+                { TipoAmbiente.Homologacao, "https://hom1.nfe.fazenda.gov.br/NFeRecepcaoEvento4/NFeRecepcaoEvento4.asmx" }
+            };
+
+            foreach (var evento in servicosRecepcaoEventoAmbienteNacional)
+            {
+                foreach (var ambiente in urlsAmbienteNacional.Keys)
+                {
+                    adicionarServico(new[] { evento }, versaoServico, ambiente, tipoEmissao, estado, modeloDocumento, urlsAmbienteNacional[ambiente]);
                 }
             }
         }
@@ -1800,6 +1823,10 @@ namespace NFe.Utils.Enderecos
                 case ServicoNFe.RecepcaoEventoInformacaoDePagamentoAntecipado:
                 case ServicoNFe.RecepcaoEventoAtualizacaoDataPrevisaoDeEntrega:
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento:
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao:
+                case ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional:
                     return cfgServico.VersaoRecepcaoEventosDeApuracaoDoIbsECbs;
             }
             return null;

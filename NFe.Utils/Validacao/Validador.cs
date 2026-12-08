@@ -176,6 +176,14 @@ namespace NFe.Utils.Validacao
                     return loteNfe ? "envEvento_v1.00.xsd" : "e112150_v1.00.xsd";
                 case ServicoNFe.RecepcaoEventoVinculacaoPagamento:
                     return loteNfe ? "envEvento_v1.00.xsd" : "e110300_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaNota:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e211114_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeEstornoDeCreditoPresumidoApropriadoViaEvento:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e211118_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoSolicitacaoDeApropriacaoDeCreditoDeCbsEmDevolucao:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e211122_v1.00.xsd";
+                case ServicoNFe.RecepcaoEventoCancelamentoDeEventoAmbienteNacional:
+                    return loteNfe ? "envEvento_v1.00.xsd" : "e110001_v1.00.xsd";
             }
             return null;
         }
