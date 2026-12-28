@@ -195,7 +195,18 @@ namespace FastReport
 	  var icmsBasico = (ICMSBasico)Report.GetColumnValue(&quot;NFe.NFe.infNFe.det.imposto.ICMS.TipoICMS&quot;);
 	  var ipiBasico = (IPIBasico)Report.GetColumnValue(&quot;NFe.NFe.infNFe.det.imposto.IPI.TipoIPI&quot;);
 
-	  if (icmsBasico != null)
+	  if (icmsBasico is NFe.Classes.Informacoes.Detalhe.Tributacao.Estadual.ICMSPrevistoPagtoAntecip)
+	  {
+	      // NB01 (NT 2026.008): o grupo do ICMS previsto no pagamento antecipado nao tem orig, CST
+	      // nem CSOSN. As extensoes de Tributacao devolvem padrao para propriedade ausente
+	      // (OmNacional, Cst90, Csosn900 e 0 para os valores), o que faria o DANFE imprimir um CST
+	      // que nao existe no XML. As colunas de ICMS do item ficam vazias.
+	      prodOriginCell.Text = &quot;&quot;;
+	      prodBcCell.Text = &quot;&quot;;
+	      prodICMSCell.Text = &quot;&quot;;
+	      prodAlqICMSCell.Text = &quot;&quot;;
+	  }
+	  else if (icmsBasico != null)
 	  {
 	      var orig = icmsBasico.GetIcmsOrig();
 	      if ((CRT)(Report.GetColumnValue(&quot;NFe.NFe.infNFe.emit.CRT&quot;)) == CRT.SimplesNacional || ((CRT)Report.GetColumnValue(&quot;NFe.NFe.infNFe.emit.CRT&quot;)) == CRT.SimplesNacionalMei)
