@@ -67,9 +67,26 @@ namespace NFCe.Testes
         [TestMethod]
         public void Par_incompleto_ou_sem_o_campo_original_nao_sai()
         {
-            var xml = Serializar(new prod { vUnComFinal = 13m, vFrete = 1m, vFreteLiq = 1m, vSegLiq = 1m, vSegFinal = 1m });
+            var incompletos = new[]
+            {
+                new prod { vUnComFinal = 13m },
+                new prod { vProdFinal = 13m },
+                new prod { vFrete = 1m, vFreteLiq = 1m },
+                new prod { vFrete = 1m, vFreteFinal = 1m },
+                new prod { vFreteLiq = 1m, vFreteFinal = 1m },
+                new prod { vSeg = 1m, vSegLiq = 1m },
+                new prod { vSeg = 1m, vSegFinal = 1m },
+                new prod { vSegLiq = 1m, vSegFinal = 1m },
+                new prod { vDesc = 1m, vDescLiq = 1m },
+                new prod { vDesc = 1m, vDescFinal = 1m },
+                new prod { vDescLiq = 1m, vDescFinal = 1m },
+                new prod { vOutro = 1m, vOutroLiq = 1m },
+                new prod { vOutro = 1m, vOutroFinal = 1m },
+                new prod { vOutroLiq = 1m, vOutroFinal = 1m }
+            };
 
-            Assert.AreEqual(0, Campos(xml).Length);
+            for (var i = 0; i < incompletos.Length; i++)
+                Assert.AreEqual(0, Campos(Serializar(incompletos[i])).Length, "caso " + i);
         }
 
         [TestMethod]
